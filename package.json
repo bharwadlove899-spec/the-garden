@@ -1,0 +1,12 @@
+{
+  "name": "the-garden-cafe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "convert": "node convert_webp.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
+}

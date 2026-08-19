@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Garden Cafe and Restro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'garden-gold': '#d4b483',
+                        'garden-accent': '#c2a649',
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'jakarta': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased overflow-x-hidden text-white selection:bg-white selection:text-black">
+
+    <!-- Background Canvas Scroll Animation -->
+    <div id="canvas-container">
+        <canvas id="animation-canvas"></canvas>
+        <div id="canvas-overlay"></div>
+    </div>
+
+    <!-- Main Page Content Overlay (Above Animation) -->
+    <div class="relative z-10 w-full min-h-screen">
+        
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 transition-all duration-300 py-4" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex-shrink-0 flex items-center gap-4">
+                        <img src="logo.svg" alt="Cup of Joy Logo" class="w-12 h-12 rounded-full object-contain shadow-md border border-white/20" />
+                        <a href="#" class="uppercase tracking-widest text-xs font-semibold text-white">Cup of Joy</a>
+                    </div>
+                    <div class="hidden md:flex space-x-10 items-center text-[10px] uppercase tracking-[0.2em] font-bold text-white/80">
+                        <a href="#about" class="hover:text-white transition-colors">About</a>
+                        <a href="#menu" class="hover:text-white transition-colors">Menu</a>
+                        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                        <a href="#book" class="bg-white text-black px-6 py-2.5 rounded-full hover:bg-white/90 transition-all duration-300 font-bold shadow-md hover:shadow-white/20">Book a Table</a>
+                    </div>
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-white focus:outline-none hover:text-white/80 p-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-black/90 backdrop-blur-xl border-b border-white/10 px-6 py-4 space-y-4 text-xs uppercase tracking-widest font-semibold text-white">
+                <a href="#about" class="block py-2 hover:text-white/80">About</a>
+                <a href="#menu" class="block py-2 hover:text-white/80">Menu</a>
+                <a href="#contact" class="block py-2 hover:text-white/80">Contact</a>
+                <a href="#book" class="inline-block bg-white text-black px-6 py-2 rounded-full mt-2 font-bold">Book a Table</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="about" class="relative min-h-screen flex items-center justify-center overflow-hidden px-4">
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 py-20" data-aos="fade-up" data-aos-duration="1200">
+                <span class="text-white/90 uppercase tracking-[0.3em] text-[10px] font-bold mb-6 bg-white/10 backdrop-blur-md inline-block px-5 py-1.5 rounded-full border border-white/15 shadow-sm">Since 2012</span>
+                <h1 class="font-playfair italic text-6xl md:text-[82px] text-white mb-8 leading-[0.95] drop-shadow-md">The Garden<br>Cafe and Restro</h1>
+                <p class="text-sm md:text-base leading-relaxed text-white/90 mb-10 max-w-lg mx-auto font-light bg-black/40 backdrop-blur-md p-6 rounded-3xl border border-white/10 shadow-lg">Experience a culinary journey where seasonal ingredients meet a serene garden atmosphere. Our kitchen is an extension of the earth, celebrating the raw beauty of nature.</p>
+                <div class="flex items-center justify-center gap-4 text-white/80">
+                    <div class="w-16 h-px bg-white/40"></div>
+                    <span class="font-playfair italic text-lg md:text-xl text-white font-light">Botanical Dining in the heart of the city</span>
+                    <div class="w-16 h-px bg-white/40"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section (Zig-Zag) -->
+        <section id="menu" class="py-24 relative overflow-hidden content-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-20" data-aos="fade-up">
+                    <span class="text-white/70 uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">Featured Signatures</span>
+                    <h2 class="font-playfair italic text-5xl md:text-6xl text-white mb-6">Chef's Highlights</h2>
+                    <div class="w-24 h-px bg-white/40 mx-auto"></div>
+                    <p class="mt-6 text-sm text-white/80 max-w-2xl mx-auto">A curated selection of our most loved cafe classics, baked fresh and spiced to perfection.</p>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Item 1: Image Right -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 group">
+                        <div class="w-full md:w-1/2 order-2 md:order-1" data-aos="fade-right" data-aos-duration="800">
+                            <div class="rounded-3xl p-6 md:p-8 shadow-2xl border border-white/15 bg-black/55 backdrop-blur-xl transition-all duration-300 relative h-full flex flex-col justify-center">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-playfair italic text-3xl text-white">Tandoori Paneer Pizza</h3>
+                                    <span class="text-xs font-bold text-white bg-white/15 border border-white/20 px-3.5 py-1 rounded-full shadow-inner">₹239</span>
+                                </div>
+                                <p class="text-[10px] text-white/70 mb-4 uppercase tracking-wider font-bold">Chef's Special • Vegetarian</p>
+                                <p class="text-sm text-white/80 mb-6 leading-relaxed">A perfect fusion of classic Italian pizza with spicy, smoky tandoori paneer chunks, fresh capsicum, onions, and our signature mozzarella blend.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Paneer</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Tandoori Spices</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Mozzarella</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 order-1 md:order-2" data-aos="fade-left" data-aos-duration="800">
+                            <div class="overflow-hidden rounded-3xl shadow-2xl relative aspect-[4/3] border border-white/20">
+                                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75" alt="Tandoori Paneer Pizza" loading="lazy" decoding="async" width="600" height="450" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Image Left -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 group">
+                        <div class="w-full md:w-1/2" data-aos="fade-right" data-aos-duration="800">
+                            <div class="overflow-hidden rounded-3xl shadow-2xl relative aspect-[4/3] border border-white/20">
+                                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75" alt="Paneer Butter Masala" loading="lazy" decoding="async" width="600" height="450" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" />
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2" data-aos="fade-left" data-aos-duration="800">
+                            <div class="rounded-3xl p-6 md:p-8 shadow-2xl border border-white/15 bg-black/55 backdrop-blur-xl transition-all duration-300 relative h-full flex flex-col justify-center text-right md:text-left">
+                                <div class="flex justify-between items-start mb-4 flex-row-reverse md:flex-row">
+                                    <h3 class="font-playfair italic text-3xl text-white">Paneer Butter Masala</h3>
+                                    <span class="text-xs font-bold text-white bg-white/15 border border-white/20 px-3.5 py-1 rounded-full shadow-inner">₹249</span>
+                                </div>
+                                <p class="text-[10px] text-white/70 mb-4 uppercase tracking-wider font-bold">Punjabi Food • Rich</p>
+                                <p class="text-sm text-white/80 mb-6 leading-relaxed">Soft cottage cheese cubes simmered in a luscious, creamy tomato gravy, delicately spiced and finished with butter.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto justify-end md:justify-start">
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Special Paneer</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Butter</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Cream</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Image Right -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 group">
+                        <div class="w-full md:w-1/2 order-2 md:order-1" data-aos="fade-right" data-aos-duration="800">
+                            <div class="rounded-3xl p-6 md:p-8 shadow-2xl border border-white/15 bg-black/55 backdrop-blur-xl transition-all duration-300 relative h-full flex flex-col justify-center">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="font-playfair italic text-3xl text-white">Mint Mojito</h3>
+                                    <span class="text-xs font-bold text-white bg-white/15 border border-white/20 px-3.5 py-1 rounded-full shadow-inner">₹99</span>
+                                </div>
+                                <p class="text-[10px] text-white/70 mb-4 uppercase tracking-wider font-bold">Refreshing • Mocktail</p>
+                                <p class="text-sm text-white/80 mb-6 leading-relaxed">A classic, invigorating blend of fresh mint leaves, zesty lemon, and a touch of sweetness, topped with sparkling water.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Fresh Mint</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Lemon</span>
+                                    <span class="text-[10px] border border-white/20 bg-white/10 px-3 py-1 rounded-full uppercase font-semibold text-white">Sparkling</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 order-1 md:order-2" data-aos="fade-left" data-aos-duration="800">
+                            <div class="overflow-hidden rounded-3xl shadow-2xl relative aspect-[4/3] border border-white/20">
+                                <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75" alt="Mint Mojito" loading="lazy" decoding="async" width="600" height="450" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Typography Menu -->
+        <section class="py-24 relative border-t border-white/15 content-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-20" data-aos="fade-up">
+                    <span class="text-white/70 uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">Complete Offerings</span>
+                    <h2 class="font-playfair italic text-5xl md:text-6xl text-white mb-6">The Menu</h2>
+                    <div class="w-24 h-px bg-white/40 mx-auto"></div>
+                    <p class="mt-6 text-sm text-white/80 max-w-2xl mx-auto">Discover our full range of carefully crafted dishes, from comforting Punjabi classics to fresh pizzas and refreshing mocktails.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+                    
+                    <!-- Category: Pizza -->
+                    <div class="bg-black/55 backdrop-blur-xl rounded-3xl p-8 border border-white/15 shadow-xl" data-aos="fade-up" data-aos-duration="800">
+                        <h3 class="font-playfair text-3xl italic text-white mb-6 border-b border-white/15 pb-4">Pizza</h3>
+                        <ul class="space-y-4 text-white">
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Margherita</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹179</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Exotica Pizza</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹195</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">French Fries Pizza</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹195</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Italian Pizza</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹225</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Cheese Burst Pizza</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹239</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Tandoori Paneer Pizza</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹239</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Category: Punjabi Food -->
+                    <div class="bg-black/55 backdrop-blur-xl rounded-3xl p-8 border border-white/15 shadow-xl" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                        <h3 class="font-playfair text-3xl italic text-white mb-6 border-b border-white/15 pb-4">Punjabi Food</h3>
+                        <ul class="space-y-4 text-white">
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Lababdar</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹225</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Tufani</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹239</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Kadai</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹249</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Butter Masala</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹249</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Tikka Masala</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹265</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Cup of Joy Special</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹299</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Category: Starters -->
+                    <div class="bg-black/55 backdrop-blur-xl rounded-3xl p-8 border border-white/15 shadow-xl" data-aos="fade-up" data-aos-duration="800">
+                        <h3 class="font-playfair text-3xl italic text-white mb-6 border-b border-white/15 pb-4">Starters</h3>
+                        <ul class="space-y-4 text-white">
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Crispy Corn</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹189</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Hara Bhara Kabab</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹189</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Manchurian Dry</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹199</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Seek Kebab</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹205</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Chilli Dry</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹239</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Paneer Tikka Dry</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹289</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Category: Sandwiches & Frankies -->
+                    <div class="bg-black/55 backdrop-blur-xl rounded-3xl p-8 border border-white/15 shadow-xl" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                        <h3 class="font-playfair text-3xl italic text-white mb-6 border-b border-white/15 pb-4">Sandwich & Frankie</h3>
+                        <ul class="space-y-4 text-white">
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Bread Butter</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹59</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Veg Frankie</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹109</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Veg Cheese Frankie</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹135</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Veg Sandwich</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹145</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Cheese Sandwich</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹155</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Cup of Joy Frankie</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹219</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Category: Soups & Beverages -->
+                    <div class="bg-black/55 backdrop-blur-xl rounded-3xl p-8 border border-white/15 shadow-xl md:col-span-2 max-w-2xl mx-auto w-full" data-aos="fade-up" data-aos-duration="800">
+                        <h3 class="font-playfair text-3xl italic text-white mb-6 border-b border-white/15 pb-4">Soups & Beverages</h3>
+                        <ul class="space-y-4 text-white">
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Blue Lagoon Mocktail</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹99</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Mint Mojito</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹99</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Tomato Basil Soup</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹119</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Vanilla Shake</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹130</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Manchow Soup</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹135</span>
+                            </li>
+                            <li class="flex justify-between items-end group cursor-default">
+                                <span class="font-semibold text-sm uppercase tracking-wide text-white/90 group-hover:text-white transition-colors">Oreo Lover Shake</span>
+                                <span class="flex-grow border-b border-dotted border-white/30 mx-4 mb-1"></span>
+                                <span class="font-playfair text-lg font-bold text-white">₹165</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="book" class="py-20 relative content-auto">
+            <div class="max-w-4xl mx-auto px-4 text-center" data-aos="fade-up">
+                <div class="bg-black/60 backdrop-blur-xl rounded-3xl p-10 border border-white/15 shadow-2xl">
+                    <span class="text-white/70 uppercase tracking-[0.3em] text-[10px] font-bold mb-3 block">Reservations</span>
+                    <h2 class="font-playfair italic text-4xl md:text-5xl text-white mb-6">Book Your Table</h2>
+                    <p class="text-sm text-white/80 mb-8 max-w-lg mx-auto leading-relaxed">Join us for a relaxing dining experience amidst nature's charm. Reserve your table now for an unforgettable culinary journey.</p>
+                    <a href="#contact" class="inline-block bg-white text-black px-8 py-3.5 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white/90 transition-all shadow-lg hover:shadow-white/20">Reserve Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="border-t border-white/15 py-12 text-white bg-black/60 backdrop-blur-xl content-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest font-bold text-white/80 gap-8 md:gap-0">
+                    <div class="flex flex-col items-center md:items-start gap-2">
+                        <span class="text-white font-extrabold text-xs">The Garden Cafe</span>
+                        <span class="text-white/70">123 Botanical Way, Greenwood District</span>
+                    </div>
+                    
+                    <div class="text-center">
+                        <span class="block mb-2 text-white">Daily 08:00 AM — 10:00 PM</span>
+                        <a href="#book" class="hover:text-white transition-colors text-white underline underline-offset-4 decoration-white/40">Book a Table</a>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-white transition-colors text-white/80">Instagram</a>
+                        <a href="#" class="hover:text-white transition-colors text-white/80">Pinterest</a>
+                        <a href="#" class="hover:text-white transition-colors text-white/80">Twitter</a>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center text-[9px] uppercase tracking-widest text-white/40">
+                    &copy; 2026 The Garden Cafe. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Highly optimized mobile-friendly AOS init
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 700,
+            easing: 'ease-out-quad',
+            disableMutationObserver: true,
+            debounceDelay: 50,
+            throttleDelay: 99
+        });
+
+        // Throttled passive navbar scroll styling
+        let lastNavScrolled = false;
+        const nav = document.getElementById('navbar');
+        function handleNavScroll() {
+            const isScrolled = window.scrollY > 40;
+            if (isScrolled !== lastNavScrolled) {
+                lastNavScrolled = isScrolled;
+                if (isScrolled) {
+                    nav.classList.add('bg-black/85', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-lg', 'py-2');
+                    nav.classList.remove('py-4');
+                } else {
+                    nav.classList.remove('bg-black/85', 'backdrop-blur-xl', 'border-b', 'border-white/10', 'shadow-lg', 'py-2');
+                    nav.classList.add('py-4');
+                }
+            }
+        }
+        window.addEventListener('scroll', handleNavScroll, { passive: true });
+        handleNavScroll();
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
